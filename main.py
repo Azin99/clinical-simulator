@@ -448,12 +448,31 @@ textarea{width:100%;padding:12px;border:1px solid #d5e0e9;border-radius:8px;font
 </section>
 
 <h2>04 · Clinical Reasoning</h2>
-<label>Primary diagnosis</label>
-<textarea id="diagnosis" rows="2" placeholder="Your primary diagnosis..."></textarea>
-<label>Differential diagnoses</label>
-<textarea id="differentials" rows="3" placeholder="Your differential diagnoses..."></textarea>
-<label>Initial management plan</label>
-<textarea id="management" rows="5" placeholder="Your management plan..."></textarea>
+
+
+<label>Primary diagnosis · تشخیص اصلی</label>
+<textarea id="diagnosis" rows="2" placeholder="Enter your most likely diagnosis..."></textarea>
+
+<label>Differential diagnoses · تشخیص‌های افتراقی</label>
+<textarea id="differentials" rows="3" placeholder="Enter alternative diagnoses, one per line..."></textarea>
+
+<label>Diagnostic confidence · میزان اطمینان</label>
+<select id="confidence" style="width:100%;padding:12px;border:1px solid #d5e0e9;border-radius:8px;margin:8px 0">
+  <option value="">Select confidence</option>
+  <option value="low">Low · کم</option>
+  <option value="moderate">Moderate · متوسط</option>
+  <option value="high">High · زیاد</option>
+</select>
+
+<label>Initial management plan · برنامه درمانی اولیه</label>
+<textarea id="management" rows="5" placeholder="Describe your initial management plan..."></textarea>
+
+<button class="primary" id="submitDecision" type="button" onclick="submitDecision()">
+  Submit clinical decision · ثبت تصمیم بالینی
+</button>
+
+<div id="decisionResult" class="result" style="display:none"></div>
+
 <p class="muted">Evaluation will be added after the encounter workflow is completed.</p>
 </section>
 </main>
