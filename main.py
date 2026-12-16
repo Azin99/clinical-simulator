@@ -149,213 +149,220 @@ HTML = r"""
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6fa;color:#23344b;font-family:Arial,sans-serif;line-height:1.6}
-header{background:#fff;border-bottom:1px solid #e1e8f0;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}
+header{background:#fff;border-bottom:1px solid #e1e8f0;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .brand{font-size:21px;font-weight:bold;color:#176b91}
 .brand span{color:#20a69a}
-main{max-width:1100px;margin:25px auto;padding:0 16px}
-.welcome{background:#176b91;color:white;border-radius:16px;padding:24px;margin-bottom:20px}
-.welcome h1{margin:0 0 6px;font-size:25px}
+main{max-width:1150px;margin:28px auto;padding:0 16px}
+.welcome{background:linear-gradient(120deg,#145b82,#208e9b);color:white;border-radius:17px;padding:28px;margin-bottom:24px}
+.welcome h1{margin:5px 0;font-size:27px}
 .welcome p{margin:0;color:#e3f3fa}
-.card{background:#fff;border:1px solid #e3eaf1;border-radius:13px;padding:20px;margin:16px 0;box-shadow:0 3px 12px #24364b08}
-h2{font-size:18px;color:#176b91;margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
-.vital{background:#f1f7fa;border:1px solid #e1edf2;border-radius:10px;padding:12px}
-.vital b{display:block;color:#176b91;font-size:13px}
-.vital span{font-size:17px;font-weight:bold}
-button{border:0;border-radius:8px;padding:10px 15px;margin:5px;background:#e8f3f8;color:#176b91;font-weight:bold;cursor:pointer}
-button:hover{background:#d5eaf2}
-.primary{background:#176b91;color:white;padding:13px 20px}
-.primary:hover{background:#125675}
-.output{background:#f5f8fb;border-radius:9px;padding:10px;margin-top:12px}
-.output p{border-bottom:1px solid #e1e8ef;padding-bottom:8px}
-input,textarea{width:100%;padding:12px;border:1px solid #d5e0e9;border-radius:8px;margin:7px 0 15px;font:inherit}
-label{font-weight:bold;font-size:14px}
-.muted{color:#738398;font-size:13px}
-.section-label{font-size:12px;color:#7a8da2;font-weight:bold;letter-spacing:1px}
-#feedback{white-space:pre-wrap;line-height:1.8}
-footer{text-align:center;color:#8392a4;font-size:12px;padding:25px}
+.eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:bold;color:#8aa0b4}
+.welcome .eyebrow{color:#c8e8f5}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+input,select{padding:11px;border:1px solid #d5e0e9;border-radius:9px;background:white;font:inherit;color:#23344b}
+input{flex:1;min-width:180px}
+select{min-width:150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.case{background:white;border:1px solid #e2eaf1;border-radius:14px;padding:19px;box-shadow:0 4px 14px #24364b08;display:flex;flex-direction:column;gap:9px}
+.case h3{margin:3px 0;color:#176b91;font-size:18px}
+.case p{margin:0;color:#65778b;font-size:14px}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{background:#edf5f8;color:#176b91;padding:4px 9px;border-radius:20px;font-size:11px}
+.tag.warning{background:#fff4df;color:#8b641b}
+.case button,.back{border:0;border-radius:9px;padding:11px 15px;background:#176b91;color:white;font-weight:bold;cursor:pointer;margin-top:auto}
+.case button:hover,.back:hover{background:#125675}
+.panel{background:white;border:1px solid #e2eaf1;border-radius:14px;padding:22px;margin-top:22px}
+.panel h2{color:#176b91}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.vital{background:#f1f7fa;border-radius:10px;padding:12px}
+.vital b{display:block;color:#176b91;font-size:12px}
+.vital span{font-weight:bold}
+.hidden{display:none}
+.muted{color:#75869a;font-size:13px}
+footer{text-align:center;color:#8392a4;font-size:12px;padding:30px}
+button:disabled{opacity:.5;cursor:not-allowed}
 </style>
 </head>
 <body>
-
 <header>
-<div class="brand">✚ Clinical <span>Simulator</span></div>
-<div class="muted">MEDICAL EDUCATION PLATFORM</div>
+ <div class="brand">✚ Clinical <span>Simulator</span></div>
+ <div class="muted">MEDICAL EDUCATION PLATFORM</div>
 </header>
 
 <main>
 <section class="welcome">
-<div class="section-label" style="color:#c8e8f5">VIRTUAL PATIENT ENCOUNTER</div>
-<h1>Clinical Case Workspace</h1>
-<p>Assess. Investigate. Diagnose. Manage.</p>
+ <div class="eyebrow">YOUR CLINICAL TRAINING SPACE</div>
+ <h1>Clinical Case Library</h1>
+ <p>Explore cases. Test your reasoning. Improve your clinical skills.</p>
+ <p dir="rtl">کتابخانه کیس‌های بالینی؛ تمرین تشخیص و تصمیم‌گیری پزشکی</p>
 </section>
 
-<section class="card">
-<div class="section-label">PATIENT INFORMATION</div>
-<h2 id="title">Loading patient...</h2>
-<p id="patient"></p>
-<div id="vitals" class="grid"></div>
+<div class="toolbar">
+ <input id="search" placeholder="Search cases / جست‌وجوی کیس..." oninput="filterCases()">
+ <select id="specialty" onchange="filterCases()">
+  <option value="">All specialties</option>
+ </select>
+ <select id="difficulty" onchange="filterCases()">
+  <option value="">All levels</option>
+  <option value="beginner">Beginner</option>
+  <option value="intermediate">Intermediate</option>
+  <option value="advanced">Advanced</option>
+ </select>
+</div>
+
+<div class="eyebrow">AVAILABLE TRAINING CASES</div>
+<div id="count" class="muted">Loading cases...</div>
+<div id="caseGrid" class="grid"></div>
+
+<section id="detail" class="panel hidden">
+ <button class="back" onclick="closeDetail()">← Back to library</button>
+ <div class="eyebrow" style="margin-top:20px">CASE PREVIEW</div>
+ <h2 id="detailTitle"></h2>
+ <div id="detailTags" class="tags"></div>
+ <p id="presentation"></p>
+ <h3>Patient information</h3>
+ <p id="demographics"></p>
+ <h3>Initial vital signs</h3>
+ <div id="vitals" class="detail-grid"></div>
+ <p class="muted" style="margin-top:18px">
+ This is a draft educational case awaiting clinical review.
+ <br>این کیس آموزشی آزمایشی است و هنوز بازبینی بالینی نشده است.
+ </p>
 </section>
-
-<section class="card">
-<div class="section-label">STEP 01</div>
-<h2>History Taking</h2>
-<p class="muted">Select questions to obtain information from your patient.</p>
-<div id="historyButtons"></div>
-<div id="historyOutput" class="output"></div>
-</section>
-
-<section class="card">
-<div class="section-label">STEP 02</div>
-<h2>Physical Examination</h2>
-<p class="muted">Choose the examination you want to perform.</p>
-<div id="examButtons"></div>
-<div id="examOutput" class="output"></div>
-</section>
-
-<section class="card">
-<div class="section-label">STEP 03</div>
-<h2>Investigations</h2>
-<p class="muted">Request diagnostic tests when clinically indicated.</p>
-<div id="testButtons"></div>
-<div id="testOutput" class="output"></div>
-</section>
-
-<section class="card">
-<div class="section-label">STEP 04</div>
-<h2>Clinical Decision Making</h2>
-
-<label>Primary Diagnosis</label>
-<input id="diagnosis" placeholder="Enter your primary diagnosis">
-
-<label>Differential Diagnoses</label>
-<textarea id="differentials" rows="3" placeholder="Separate diagnoses with commas"></textarea>
-
-<label>Initial Management Plan</label>
-<textarea id="management" rows="5" placeholder="Describe your clinical management plan"></textarea>
-
-<button class="primary" onclick="submitAnswer()">Submit Clinical Decisions</button>
-</section>
-
-<section class="card" id="resultCard" hidden>
-<div class="section-label">CASE REVIEW</div>
-<h2>Educational Feedback</h2>
-<div id="feedback"></div>
-</section>
-
 </main>
 
 <footer>
 Educational prototype only. Not intended for real patient care.
-Clinical content and scoring have not been independently validated.
+<br>Clinical content and scoring require independent expert review.
 </footer>
 
 <script>
-async function getJSON(url,options={}){
- const response=await fetch(url,options);
+let allCases=[];
+
+async function getJSON(url){
+ const response=await fetch(url);
  if(!response.ok)throw new Error("Request failed");
  return response.json();
 }
 
-function addButtons(container,items,callback){
- const el=document.getElementById(container);
- items.forEach(([label,key])=>{
+async function loadCases(){
+ const data=await getJSON("/api/cases");
+ allCases=data.cases||[];
+ const specialty=document.getElementById("specialty");
+ [...new Set(allCases.map(c=>c.specialty).filter(Boolean))].forEach(s=>{
+  const option=document.createElement("option");
+  option.value=s;
+  option.textContent=s;
+  specialty.appendChild(option);
+ });
+ renderCases(allCases);
+}
+
+function renderCases(cases){
+ const grid=document.getElementById("caseGrid");
+ grid.replaceChildren();
+ document.getElementById("count").textContent=cases.length+" cases available";
+
+ if(!cases.length){
+  grid.textContent="No cases match your search.";
+  return;
+ }
+
+ cases.forEach(c=>{
+  const card=document.createElement("article");
+  card.className="case";
+
+  const tags=document.createElement("div");
+  tags.className="tags";
+
+  [c.specialty,c.difficulty,c.setting].filter(Boolean).forEach(t=>{
+   const tag=document.createElement("span");
+   tag.className="tag";
+   tag.textContent=t;
+   tags.appendChild(tag);
+  });
+
+  const status=document.createElement("span");
+  status.className="tag warning";
+  status.textContent="Draft · Under review";
+  tags.appendChild(status);
+
+  const title=document.createElement("h3");
+  title.textContent=c.title;
+
+  const sub=document.createElement("p");
+  sub.textContent=c.subspecialty||"Clinical case";
+
+  const id=document.createElement("p");
+  id.className="muted";
+  id.textContent="Case ID: "+c.id;
+
   const button=document.createElement("button");
-  button.textContent=label;
-  button.onclick=()=>callback(key);
-  el.appendChild(button);
+  button.textContent="View case →";
+  button.onclick=()=>openCase(c.id);
+
+  card.append(tags,title,sub,id,button);
+  grid.appendChild(card);
  });
 }
 
-function showText(container,label,value){
- const p=document.createElement("p");
- const strong=document.createElement("b");
- strong.textContent=label+": ";
- p.appendChild(strong);
- p.appendChild(document.createTextNode(value));
- document.getElementById(container).appendChild(p);
+function filterCases(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const s=document.getElementById("specialty").value;
+ const d=document.getElementById("difficulty").value;
+
+ const filtered=allCases.filter(c=>
+  (!s||c.specialty===s)&&
+  (!d||c.difficulty===d)&&
+  (c.title+" "+c.specialty+" "+c.subspecialty+" "+c.id).toLowerCase().includes(q)
+ );
+ renderCases(filtered);
 }
 
-async function loadCase(){
- const c=await getJSON("/api/start");
- document.getElementById("title").textContent=c.title;
- document.getElementById("patient").textContent=
-  "Patient: "+c.age+" years old, "+c.sex+
-  ". Chief complaint: "+c.chief;
+async function openCase(id){
+ try{
+  const c=await getJSON("/api/cases/"+encodeURIComponent(id));
+  document.getElementById("detailTitle").textContent=c.title;
+  document.getElementById("presentation").textContent=c.initial_presentation||c.chief_complaint||"";
+  document.getElementById("demographics").textContent=
+   (c.age??"—")+" years · "+(c.sex||"—");
 
- Object.entries(c.vitals).forEach(([key,value])=>{
-  const div=document.createElement("div");
-  div.className="vital";
-  const name=document.createElement("b");
-  name.textContent=key;
-  const val=document.createElement("span");
-  val.textContent=value;
-  div.append(name,val);
-  document.getElementById("vitals").appendChild(div);
- });
+  const tags=document.getElementById("detailTags");
+  tags.replaceChildren();
+  [c.specialty,c.subspecialty,c.difficulty,c.setting].filter(Boolean).forEach(t=>{
+   const el=document.createElement("span");
+   el.className="tag";
+   el.textContent=t;
+   tags.appendChild(el);
+  });
+
+  const vitals=document.getElementById("vitals");
+  vitals.replaceChildren();
+  Object.entries(c.vitals||{}).forEach(([key,value])=>{
+   const box=document.createElement("div");
+   box.className="vital";
+   const b=document.createElement("b");
+   b.textContent=key.replaceAll("_"," ");
+   const span=document.createElement("span");
+   span.textContent=value;
+   box.append(b,span);
+   vitals.appendChild(box);
+  });
+
+  document.getElementById("detail").classList.remove("hidden");
+  document.getElementById("detail").scrollIntoView({behavior:"smooth"});
+ }catch(e){
+  alert("Unable to load this case. Please try again.");
+ }
 }
 
-addButtons("historyButtons",[
- ["Onset","onset"],
- ["Character","character"],
- ["Radiation","radiation"],
- ["Associated symptoms","associated"],
- ["Risk factors","risk"]
-],async key=>{
- const result=await getJSON("/api/history",{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({topic:key})
- });
- showText("historyOutput",key,result.answer);
-});
-
-addButtons("examButtons",[
- ["General","general"],
- ["Cardiac","cardiac"],
- ["Respiratory","respiratory"],
- ["Peripheral","peripheral"]
-],async key=>{
- const result=await getJSON("/api/exam/"+key);
- showText("examOutput",key,result.finding);
-});
-
-addButtons("testButtons",[
- ["ECG","ecg"],
- ["Troponin","troponin"],
- ["CBC","cbc"],
- ["Electrolytes","electrolytes"],
- ["Chest X-ray","chest_xray"]
-],async key=>{
- const result=await getJSON("/api/test/"+key);
- showText("testOutput",key,result.result);
-});
-
-async function submitAnswer(){
- const payload={
-  diagnosis:document.getElementById("diagnosis").value,
-  differentials:document.getElementById("differentials").value.split(","),
-  management:document.getElementById("management").value
- };
-
- const result=await getJSON("/api/evaluate",{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  body:JSON.stringify(payload)
- });
-
- document.getElementById("resultCard").hidden=false;
- document.getElementById("feedback").textContent=
-  "Score: "+result.score+"/100\n\n"+
-  result.feedback.join("\n")+
-  "\n\nReference diagnosis: "+result.reference_diagnosis+
-  "\n\n"+result.disclaimer;
-
- document.getElementById("resultCard").scrollIntoView({behavior:"smooth"});
+function closeDetail(){
+ document.getElementById("detail").classList.add("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-loadCase().catch(()=>{
- document.getElementById("title").textContent="Unable to load case. Please refresh.";
+loadCases().catch(()=>{
+ document.getElementById("count").textContent="Unable to load cases. Please refresh.";
 });
 </script>
 </body>
