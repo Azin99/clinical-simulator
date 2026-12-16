@@ -506,6 +506,61 @@ function showResult(container,label,value){
  document.getElementById(container).prepend(box);
 }
 
+const chatForm = document.getElementById("chatForm");
+
+chatForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const input = document.getElementById("chatInput");
+  const sendButton = document.getElementById("chatSend");
+  const status = document.getElementById("chatStatus");
+  const messages = document.getElementById("chatMessages");
+
+  const message = input.value.trim();
+  if (!message) return;
+
+  const userMessage = document.createElement("p");
+  userMessage.textContent = "Doctor: " + message;
+  messages.appendChild(userMessage);
+
+  input.value = "";
+  sendButton.disabled = true;
+  status.textContent = "Patient is responding...";
+
+  try {
+    const response = await fetch(
+      "/api/cases/" + encodeURIComponent(caseId) + "/chat",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: message })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Chat request failed");
+    }
+
+    const data = await response.json();
+
+    const patientMessage = document.createElement("p");
+    patientMessage.textContent =
+      "Patient: " + data.patient_response;
+
+    messages.appendChild(patientMessage);
+    messages.scrollTop = messages.scrollHeight;
+
+  } catch (error) {
+    status.textContent = "Unable to contact patient. Please try again.";
+  } finally {
+    sendButton.disabled = false;
+    status.textContent = "";
+    input.focus();
+  }
+});
+
 async function start(){
  const c=await getJSON("/api/cases/"+caseId);
  document.getElementById("title").textContent=c.title;
