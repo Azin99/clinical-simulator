@@ -4,7 +4,9 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="Clinical Simulator")
+from case_library import router as case_router
 
+app.include_router(case_router)
 # Educational demo case. Hidden findings stay on the server.
 CASE = {
     "title": "Chest Pain | درد قفسه سینه",
