@@ -424,6 +424,29 @@ textarea{width:100%;padding:12px;border:1px solid #d5e0e9;border-radius:8px;font
 </section>
 
 <section class="card">
+
+<section class="card" id="patientChat">
+  <h2>Patient Interview · گفت‌وگو با بیمار</h2>
+  <p class="muted">
+    Ask the patient anything in your own words.
+    سؤال خودت را آزادانه تایپ کن.
+  </p>
+
+  <div id="chatMessages" style="min-height:100px;max-height:350px;overflow-y:auto;background:#f7fafc;border-radius:10px;padding:12px">
+    <p class="muted">Patient: Hello, doctor. What would you like to know?</p>
+  </div>
+
+  <form id="chatForm" style="margin-top:12px">
+    <textarea id="chatInput" rows="2"
+      placeholder="Type your question... / سؤالت را بنویس..."
+      required></textarea>
+    <button class="primary" id="chatSend" type="submit">
+      Send question · ارسال سؤال
+    </button>
+    <span id="chatStatus" class="muted"></span>
+  </form>
+</section>
+
 <h2>04 · Clinical Reasoning</h2>
 <label>Primary diagnosis</label>
 <textarea id="diagnosis" rows="2" placeholder="Your primary diagnosis..."></textarea>
