@@ -369,6 +369,165 @@ loadCases().catch(()=>{
 </html>
 """
 
+SIMULATOR_HTML = r"""
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Patient | Clinical Simulator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#23344b;font-family:Arial,sans-serif;line-height:1.6}
+header{background:white;padding:16px 5%;border-bottom:1px solid #e1e8f0;color:#176b91;font-weight:bold;font-size:20px}
+main{max-width:950px;margin:25px auto;padding:0 15px}
+.card{background:white;border:1px solid #e2eaf1;border-radius:14px;padding:20px;margin:16px 0}
+h2{color:#176b91;margin-top:0}
+button{border:0;border-radius:8px;padding:11px 15px;margin:5px;background:#e8f3f8;color:#176b91;font-weight:bold;cursor:pointer}
+button:hover{background:#d5eaf2}
+.primary{background:#176b91;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.vital,.result{background:#f1f7fa;border-radius:9px;padding:12px;margin:8px 0}
+.vital b{display:block;color:#176b91;font-size:12px}
+textarea{width:100%;padding:12px;border:1px solid #d5e0e9;border-radius:8px;font:inherit;margin:8px 0}
+.muted{color:#75869a;font-size:13px}
+</style>
+</head>
+<body>
+<header>✚ Clinical Simulator</header>
+<main>
+<section class="card">
+<div class="muted">VIRTUAL PATIENT ENCOUNTER</div>
+<h2 id="title">Loading patient...</h2>
+<p id="presentation"></p>
+<p id="demographics"></p>
+<div id="vitals" class="grid"></div>
+</section>
+
+<section class="card">
+<h2>01 · History Taking</h2>
+<p class="muted">Select a question to obtain information from the patient.</p>
+<div id="historyButtons"></div>
+<div id="historyOutput"></div>
+</section>
+
+<section class="card">
+<h2>02 · Physical Examination</h2>
+<div id="examButtons"></div>
+<div id="examOutput"></div>
+</section>
+
+<section class="card">
+<h2>03 · Investigations</h2>
+<div id="testButtons"></div>
+<div id="testOutput"></div>
+</section>
+
+<section class="card">
+<h2>04 · Clinical Reasoning</h2>
+<label>Primary diagnosis</label>
+<textarea id="diagnosis" rows="2" placeholder="Your primary diagnosis..."></textarea>
+<label>Differential diagnoses</label>
+<textarea id="differentials" rows="3" placeholder="Your differential diagnoses..."></textarea>
+<label>Initial management plan</label>
+<textarea id="management" rows="5" placeholder="Your management plan..."></textarea>
+<p class="muted">Evaluation will be added after the encounter workflow is completed.</p>
+</section>
+</main>
+
+<script>
+const caseId=location.pathname.split("/").pop();
+
+const options={
+"CARD-0001":{
+history:[["Onset","onset"],["Character","character"],["Radiation","radiation"],["Associated symptoms","associated_symptoms"],["Risk factors","risk_factors"],["Medications","medications"]],
+exam:[["General","general"],["Cardiovascular","cardiovascular"],["Respiratory","respiratory"]],
+tests:[["ECG","ecg"],["Troponin","troponin"],["Other tests","other"]]
+},
+"ENDO-0001":{
+history:[["Onset","onset"],["Associated symptoms","associated_symptoms"],["Medical history","medical_history"],["Medications","medications"],["Possible trigger","possible_trigger"]],
+exam:[["General","general"],["Respiratory","respiratory"],["Abdominal","abdominal"],["Neurological","neurological"]],
+tests:[["Glucose","glucose"],["Blood ketones","blood_ketones"],["Venous pH","venous_ph"],["Bicarbonate","bicarbonate"],["Electrolytes","electrolytes"],["Renal function","renal_function"]]
+}
+};
+
+function addButtons(container,items,endpoint,output){
+ const el=document.getElementById(container);
+ items.forEach(([label,key])=>{
+  const b=document.createElement("button");
+  b.textContent=label;
+  b.onclick=async()=>{
+   try{
+    const data=await getJSON(endpoint(key));
+    showResult(output,label,data.answer||data.finding||data.result);
+   }catch(e){alert("Unable to retrieve information.");}
+  };
+  el.appendChild(b);
+ });
+}
+
+async function getJSON(url){
+ const r=await fetch(url);
+ if(!r.ok)throw new Error("Request failed");
+ return r.json();
+}
+
+function showResult(container,label,value){
+ const box=document.createElement("div");
+ box.className="result";
+ const b=document.createElement("b");
+ b.textContent=label+": ";
+ box.append(b,document.createTextNode(
+  typeof value==="object"?JSON.stringify(value):String(value)
+ ));
+ document.getElementById(container).prepend(box);
+}
+
+async function start(){
+ const c=await getJSON("/api/cases/"+caseId);
+ document.getElementById("title").textContent=c.title;
+ document.getElementById("presentation").textContent=c.initial_presentation||"";
+ document.getElementById("demographics").textContent=
+  c.age+" years · "+c.sex;
+
+ Object.entries(c.vitals||{}).forEach(([k,v])=>{
+  const box=document.createElement("div");
+  box.className="vital";
+  const b=document.createElement("b");
+  b.textContent=k.replaceAll("_"," ");
+  const span=document.createElement("span");
+  span.textContent=v;
+  box.append(b,span);
+  document.getElementById("vitals").append(box);
+ });
+
+ const o=options[caseId];
+ if(!o)throw new Error("No encounter configuration");
+
+ addButtons("historyButtons",o.history,
+  key=>"/api/cases/"+caseId+"/history/"+key,"historyOutput");
+
+ addButtons("examButtons",o.exam,
+  key=>"/api/cases/"+caseId+"/examination/"+key,"examOutput");
+
+ addButtons("testButtons",o.tests,
+  key=>"/api/cases/"+caseId+"/investigation/"+key,"testOutput");
+}
+
+start().catch(()=>{
+ document.getElementById("title").textContent=
+ "Unable to load this patient. Please return to the case library.";
+});
+</script>
+</body>
+</html>
+"""
+
+
+@app.get("/simulate/{case_id}", response_class=HTMLResponse)
+def simulate_case(case_id: str):
+    return HTMLResponse(SIMULATOR_HTML)
+
 
 @app.get("/", response_class=HTMLResponse)
 def home():
