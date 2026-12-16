@@ -1,0 +1,148 @@
+
+{
+  "schema_version": "1.0",
+  "library": "Clinical Simulator",
+  "cases": [
+    {
+      "id": "CARD-0001",
+      "title": "Acute ST-Elevation Myocardial Infarction",
+      "specialty": "Cardiology",
+      "subspecialty": "Acute Coronary Syndrome",
+      "difficulty": "intermediate",
+      "setting": "Emergency",
+      "language": ["en", "fa"],
+      "age": 58,
+      "sex": "male",
+      "chief_complaint": "Severe chest pain",
+      "initial_presentation": "A 58-year-old man presents with severe central chest pain radiating to his left arm, associated with sweating and nausea.",
+      "vitals": {
+        "blood_pressure": "150/90",
+        "heart_rate": 104,
+        "respiratory_rate": 22,
+        "oxygen_saturation": 96,
+        "temperature": 36.8
+      },
+      "history": {
+        "onset": "60 minutes ago",
+        "character": "Crushing retrosternal pain",
+        "radiation": "Left arm",
+        "associated_symptoms": ["Diaphoresis", "Nausea"],
+        "risk_factors": ["Hypertension", "Smoking"],
+        "medications": ["Amlodipine"]
+      },
+      "examination": {
+        "general": "Anxious and diaphoretic",
+        "cardiovascular": "Tachycardia, no obvious murmur",
+        "respiratory": "No significant crackles"
+      },
+      "investigations": {
+        "ecg": "ST-segment elevation in leads II, III and aVF",
+        "troponin": "Elevated",
+        "other": "Further investigations should be selected according to clinical context."
+      },
+      "hidden_data": {
+        "final_diagnosis": "Acute inferior STEMI",
+        "differentials": [
+          "Aortic dissection",
+          "Pulmonary embolism",
+          "Pericarditis",
+          "Unstable angina"
+        ],
+        "key_findings": [
+          "Typical ischemic chest pain",
+          "Inferior ST-segment elevation",
+          "Elevated cardiac troponin"
+        ]
+      },
+      "evaluation": {
+        "history": 25,
+        "examination": 15,
+        "investigations": 20,
+        "clinical_reasoning": 20,
+        "management": 20,
+        "critical_errors": [
+          "Failure to recognize a time-critical acute coronary syndrome",
+          "Unjustified delay in emergency reperfusion assessment"
+        ]
+      },
+      "status": "draft",
+      "review_status": "pending_clinical_review",
+      "version": 1
+    },
+    {
+      "id": "ENDO-0001",
+      "title": "Diabetic Ketoacidosis",
+      "specialty": "Endocrinology",
+      "subspecialty": "Acute Diabetes Complications",
+      "difficulty": "intermediate",
+      "setting": "Emergency",
+      "language": ["en", "fa"],
+      "age": 24,
+      "sex": "female",
+      "chief_complaint": "Vomiting and abdominal pain",
+      "initial_presentation": "A 24-year-old woman with type 1 diabetes presents with vomiting, abdominal pain, excessive thirst and progressive weakness.",
+      "vitals": {
+        "blood_pressure": "100/65",
+        "heart_rate": 118,
+        "respiratory_rate": 28,
+        "oxygen_saturation": 98,
+        "temperature": 37.2
+      },
+      "history": {
+        "onset": "Symptoms worsening over 24 hours",
+        "associated_symptoms": [
+          "Polyuria",
+          "Polydipsia",
+          "Vomiting",
+          "Abdominal pain"
+        ],
+        "medical_history": ["Type 1 diabetes mellitus"],
+        "medications": ["Insulin"],
+        "possible_trigger": "Missed insulin doses"
+      },
+      "examination": {
+        "general": "Dehydrated and fatigued",
+        "respiratory": "Deep, rapid breathing",
+        "abdominal": "Diffuse mild tenderness",
+        "neurological": "Alert but fatigued"
+      },
+      "investigations": {
+        "glucose": "Elevated",
+        "blood_ketones": "Elevated",
+        "venous_ph": "Acidotic",
+        "bicarbonate": "Reduced",
+        "electrolytes": "Require assessment, especially potassium",
+        "renal_function": "Assess for dehydration-related impairment"
+      },
+      "hidden_data": {
+        "final_diagnosis": "Diabetic ketoacidosis",
+        "differentials": [
+          "Hyperosmolar hyperglycemic state",
+          "Starvation ketosis",
+          "Lactic acidosis",
+          "Acute gastroenteritis"
+        ],
+        "key_findings": [
+          "Hyperglycemia",
+          "Ketosis",
+          "Metabolic acidosis",
+          "Volume depletion"
+        ]
+      },
+      "evaluation": {
+        "history": 25,
+        "examination": 15,
+        "investigations": 20,
+        "clinical_reasoning": 20,
+        "management": 20,
+        "critical_errors": [
+          "Failure to assess serum potassium before insulin treatment",
+          "Failure to recognize severe dehydration or altered mental status"
+        ]
+      },
+      "status": "draft",
+      "review_status": "pending_clinical_review",
+      "version": 1
+    }
+  ]
+}
