@@ -136,6 +136,8 @@ def evaluate(answer: Decision):
     }
 
 HTML = r"""
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -144,181 +146,220 @@ HTML = r"""
 <title>Clinical Simulator</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#edf4fa;font-family:Arial,sans-serif;line-height:1.7}
-header{background:#111e30;padding:22px;text-align:center;border-bottom:1px solid #263850}
-h1{color:#42cbbb;margin:0}
-main{max-width:850px;margin:auto;padding:16px}
-.card{background:#142238;border:1px solid #2a405a;border-radius:14px;padding:18px;margin:15px 0}
-h2{color:#75dccc;font-size:19px}
-button{background:#42cbbb;color:#06201e;border:0;padding:11px 14px;border-radius:9px;font-weight:bold;margin:5px;cursor:pointer}
-.vital{background:#0d192a;padding:10px;border-radius:9px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px}
-input,textarea{width:100%;padding:12px;margin:7px 0 15px;border-radius:8px;border:1px solid #344b65;background:#0c192b;color:white;font-size:15px}
-.muted{color:#aabbd0;font-size:13px}
-#output p{border-bottom:1px solid #344b65;padding-bottom:8px}
+body{margin:0;background:#f3f6fa;color:#23344b;font-family:Arial,sans-serif;line-height:1.6}
+header{background:#fff;border-bottom:1px solid #e1e8f0;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:21px;font-weight:bold;color:#176b91}
+.brand span{color:#20a69a}
+main{max-width:1100px;margin:25px auto;padding:0 16px}
+.welcome{background:#176b91;color:white;border-radius:16px;padding:24px;margin-bottom:20px}
+.welcome h1{margin:0 0 6px;font-size:25px}
+.welcome p{margin:0;color:#e3f3fa}
+.card{background:#fff;border:1px solid #e3eaf1;border-radius:13px;padding:20px;margin:16px 0;box-shadow:0 3px 12px #24364b08}
+h2{font-size:18px;color:#176b91;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+.vital{background:#f1f7fa;border:1px solid #e1edf2;border-radius:10px;padding:12px}
+.vital b{display:block;color:#176b91;font-size:13px}
+.vital span{font-size:17px;font-weight:bold}
+button{border:0;border-radius:8px;padding:10px 15px;margin:5px;background:#e8f3f8;color:#176b91;font-weight:bold;cursor:pointer}
+button:hover{background:#d5eaf2}
+.primary{background:#176b91;color:white;padding:13px 20px}
+.primary:hover{background:#125675}
+.output{background:#f5f8fb;border-radius:9px;padding:10px;margin-top:12px}
+.output p{border-bottom:1px solid #e1e8ef;padding-bottom:8px}
+input,textarea{width:100%;padding:12px;border:1px solid #d5e0e9;border-radius:8px;margin:7px 0 15px;font:inherit}
+label{font-weight:bold;font-size:14px}
+.muted{color:#738398;font-size:13px}
+.section-label{font-size:12px;color:#7a8da2;font-weight:bold;letter-spacing:1px}
+#feedback{white-space:pre-wrap;line-height:1.8}
+footer{text-align:center;color:#8392a4;font-size:12px;padding:25px}
 </style>
 </head>
 <body>
+
 <header>
-<h1>Clinical Simulator</h1>
-<div class="muted">Interactive Clinical Learning</div>
+<div class="brand">✚ Clinical <span>Simulator</span></div>
+<div class="muted">MEDICAL EDUCATION PLATFORM</div>
 </header>
+
 <main>
-<div class="card">
-<h2 id="title">Loading case...</h2>
+<section class="welcome">
+<div class="section-label" style="color:#c8e8f5">VIRTUAL PATIENT ENCOUNTER</div>
+<h1>Clinical Case Workspace</h1>
+<p>Assess. Investigate. Diagnose. Manage.</p>
+</section>
+
+<section class="card">
+<div class="section-label">PATIENT INFORMATION</div>
+<h2 id="title">Loading patient...</h2>
 <p id="patient"></p>
 <div id="vitals" class="grid"></div>
-</div>
+</section>
 
-<div class="card">
-<h2>1. History Taking</h2>
-<p class="muted">Choose what you want to ask the patient.</p>
+<section class="card">
+<div class="section-label">STEP 01</div>
+<h2>History Taking</h2>
+<p class="muted">Select questions to obtain information from your patient.</p>
 <div id="historyButtons"></div>
-<div id="historyOutput"></div>
-</div>
+<div id="historyOutput" class="output"></div>
+</section>
 
-<div class="card">
-<h2>2. Physical Examination</h2>
-<p class="muted">Choose an examination to perform.</p>
+<section class="card">
+<div class="section-label">STEP 02</div>
+<h2>Physical Examination</h2>
+<p class="muted">Choose the examination you want to perform.</p>
 <div id="examButtons"></div>
-<div id="examOutput"></div>
-</div>
+<div id="examOutput" class="output"></div>
+</section>
 
-<div class="card">
-<h2>3. Investigations</h2>
-<p class="muted">Request an investigation to reveal its result.</p>
+<section class="card">
+<div class="section-label">STEP 03</div>
+<h2>Investigations</h2>
+<p class="muted">Request diagnostic tests when clinically indicated.</p>
 <div id="testButtons"></div>
-<div id="testOutput"></div>
-</div>
+<div id="testOutput" class="output"></div>
+</section>
 
-<div class="card">
-<h2>4. Your Clinical Decisions</h2>
-<label>Primary diagnosis</label>
-<input id="diagnosis" placeholder="Enter your diagnosis">
-<label>Differential diagnoses (comma separated)</label>
-<textarea id="differentials" rows="2"></textarea>
-<label>Initial management plan</label>
-<textarea id="management" rows="5"></textarea>
-<button onclick="submitAnswer()">Submit & Evaluate</button>
-</div>
+<section class="card">
+<div class="section-label">STEP 04</div>
+<h2>Clinical Decision Making</h2>
 
-<div class="card" id="resultCard" hidden>
+<label>Primary Diagnosis</label>
+<input id="diagnosis" placeholder="Enter your primary diagnosis">
+
+<label>Differential Diagnoses</label>
+<textarea id="differentials" rows="3" placeholder="Separate diagnoses with commas"></textarea>
+
+<label>Initial Management Plan</label>
+<textarea id="management" rows="5" placeholder="Describe your clinical management plan"></textarea>
+
+<button class="primary" onclick="submitAnswer()">Submit Clinical Decisions</button>
+</section>
+
+<section class="card" id="resultCard" hidden>
+<div class="section-label">CASE REVIEW</div>
 <h2>Educational Feedback</h2>
 <div id="feedback"></div>
-</div>
+</section>
 
-<p class="muted">
-Educational prototype only. Not intended for real patient care.
-Case content and scoring require independent clinical validation.
-</p>
 </main>
 
+<footer>
+Educational prototype only. Not intended for real patient care.
+Clinical content and scoring have not been independently validated.
+</footer>
+
 <script>
-async function getJSON(url, options={}) {
-  const response = await fetch(url, options);
-  if (!response.ok) throw new Error("Request failed");
-  return response.json();
+async function getJSON(url,options={}){
+ const response=await fetch(url,options);
+ if(!response.ok)throw new Error("Request failed");
+ return response.json();
 }
 
-function addButtons(container, items, callback) {
-  const el = document.getElementById(container);
-  items.forEach(([label, key]) => {
-    const button = document.createElement("button");
-    button.textContent = label;
-    button.onclick = () => callback(key);
-    el.appendChild(button);
-  });
+function addButtons(container,items,callback){
+ const el=document.getElementById(container);
+ items.forEach(([label,key])=>{
+  const button=document.createElement("button");
+  button.textContent=label;
+  button.onclick=()=>callback(key);
+  el.appendChild(button);
+ });
 }
 
-function showText(container, label, value) {
-  const p = document.createElement("p");
-  const strong = document.createElement("b");
-  strong.textContent = label + ": ";
-  p.appendChild(strong);
-  p.appendChild(document.createTextNode(value));
-  document.getElementById(container).appendChild(p);
+function showText(container,label,value){
+ const p=document.createElement("p");
+ const strong=document.createElement("b");
+ strong.textContent=label+": ";
+ p.appendChild(strong);
+ p.appendChild(document.createTextNode(value));
+ document.getElementById(container).appendChild(p);
 }
 
-async function loadCase() {
-  const c = await getJSON("/api/start");
-  document.getElementById("title").textContent = c.title;
-  document.getElementById("patient").textContent =
-    "Patient: " + c.age + " years old, " + c.sex +
-    ". Chief complaint: " + c.chief;
+async function loadCase(){
+ const c=await getJSON("/api/start");
+ document.getElementById("title").textContent=c.title;
+ document.getElementById("patient").textContent=
+  "Patient: "+c.age+" years old, "+c.sex+
+  ". Chief complaint: "+c.chief;
 
-  Object.entries(c.vitals).forEach(([key, value]) => {
-    const div = document.createElement("div");
-    div.className = "vital";
-    div.textContent = key + ": " + value;
-    document.getElementById("vitals").appendChild(div);
-  });
+ Object.entries(c.vitals).forEach(([key,value])=>{
+  const div=document.createElement("div");
+  div.className="vital";
+  const name=document.createElement("b");
+  name.textContent=key;
+  const val=document.createElement("span");
+  val.textContent=value;
+  div.append(name,val);
+  document.getElementById("vitals").appendChild(div);
+ });
 }
 
-addButtons("historyButtons", [
-  ["Onset", "onset"],
-  ["Character", "character"],
-  ["Radiation", "radiation"],
-  ["Associated symptoms", "associated"],
-  ["Risk factors", "risk"]
-], async key => {
-  const result = await getJSON("/api/history", {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({topic: key})
-  });
-  showText("historyOutput", key, result.answer);
+addButtons("historyButtons",[
+ ["Onset","onset"],
+ ["Character","character"],
+ ["Radiation","radiation"],
+ ["Associated symptoms","associated"],
+ ["Risk factors","risk"]
+],async key=>{
+ const result=await getJSON("/api/history",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({topic:key})
+ });
+ showText("historyOutput",key,result.answer);
 });
 
-addButtons("examButtons", [
-  ["General", "general"],
-  ["Cardiac", "cardiac"],
-  ["Respiratory", "respiratory"],
-  ["Peripheral", "peripheral"]
-], async key => {
-  const result = await getJSON("/api/exam/" + key);
-  showText("examOutput", key, result.finding);
+addButtons("examButtons",[
+ ["General","general"],
+ ["Cardiac","cardiac"],
+ ["Respiratory","respiratory"],
+ ["Peripheral","peripheral"]
+],async key=>{
+ const result=await getJSON("/api/exam/"+key);
+ showText("examOutput",key,result.finding);
 });
 
-addButtons("testButtons", [
-  ["ECG", "ecg"],
-  ["Troponin", "troponin"],
-  ["CBC", "cbc"],
-  ["Electrolytes", "electrolytes"],
-  ["Chest X-ray", "chest_xray"]
-], async key => {
-  const result = await getJSON("/api/test/" + key);
-  showText("testOutput", key, result.result);
+addButtons("testButtons",[
+ ["ECG","ecg"],
+ ["Troponin","troponin"],
+ ["CBC","cbc"],
+ ["Electrolytes","electrolytes"],
+ ["Chest X-ray","chest_xray"]
+],async key=>{
+ const result=await getJSON("/api/test/"+key);
+ showText("testOutput",key,result.result);
 });
 
-async function submitAnswer() {
-  const payload = {
-    diagnosis: document.getElementById("diagnosis").value,
-    differentials: document.getElementById("differentials").value.split(","),
-    management: document.getElementById("management").value
-  };
+async function submitAnswer(){
+ const payload={
+  diagnosis:document.getElementById("diagnosis").value,
+  differentials:document.getElementById("differentials").value.split(","),
+  management:document.getElementById("management").value
+ };
 
-  const result = await getJSON("/api/evaluate", {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify(payload)
-  });
+ const result=await getJSON("/api/evaluate",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify(payload)
+ });
 
-  document.getElementById("resultCard").hidden = false;
-  const feedback = document.getElementById("feedback");
-  feedback.textContent = "Score: " + result.score + "/100\n\n" +
-    result.feedback.join("\n") +
-    "\n\nReference diagnosis: " + result.reference_diagnosis +
-    "\n\n" + result.disclaimer;
-  document.getElementById("resultCard").scrollIntoView({behavior:"smooth"});
+ document.getElementById("resultCard").hidden=false;
+ document.getElementById("feedback").textContent=
+  "Score: "+result.score+"/100\n\n"+
+  result.feedback.join("\n")+
+  "\n\nReference diagnosis: "+result.reference_diagnosis+
+  "\n\n"+result.disclaimer;
+
+ document.getElementById("resultCard").scrollIntoView({behavior:"smooth"});
 }
 
-loadCase().catch(() => {
-  document.getElementById("title").textContent = "Could not load case. Please refresh.";
+loadCase().catch(()=>{
+ document.getElementById("title").textContent="Unable to load case. Please refresh.";
 });
 </script>
 </body>
 </html>
 """
+
 
 @app.get("/", response_class=HTMLResponse)
 def home():
