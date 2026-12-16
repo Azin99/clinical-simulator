@@ -125,3 +125,78 @@ def get_investigation(case_id: str, test_name: str):
         "test": test_name,
         "result": investigations[test_name]
     }
+
+from pydantic import BaseModel
+
+
+class PatientChatRequest(BaseModel):
+    message: str
+
+
+@router.post("/api/cases/{case_id}/chat")
+def chat_with_patient(case_id: str, request: PatientChatRequest):
+    case = find_case(case_id)
+    question = request.message.strip().lower()
+
+    if not question:
+        raise HTTPException(status_code=400, detail="Question cannot be empty")
+
+    history = case.get("history", {})
+
+    question_map = {
+        "onset": [
+            "when", "start", "began", "onset", "چه زمانی",
+            "کی شروع", "از کی", "شروع شد"
+        ],
+        "character": [
+            "character", "describe the pain", "what does it feel",
+            "نوع درد", "درد چطوره", "درد چگونه"
+        ],
+        "radiation": [
+            "radiat", "spread", "where does it go",
+            "انتشار", "به کجا", "پخش میشه"
+        ],
+        "associated_symptoms": [
+            "associated", "other symptoms", "anything else",
+            "symptom", "علائم همراه", "علامت دیگه",
+            "چه علائمی", "همراه درد"
+        ],
+        "risk_factors": [
+            "risk factor", "smok", "hypertension",
+            "سابقه فشار", "سیگار", "عوامل خطر"
+        ],
+        "medications": [
+            "medication", "medicine", "drug", "taking",
+            "دارو", "دارویی", "مصرف میکنی"
+        ],
+        "medical_history": [
+            "medical history", "past illness", "disease",
+            "سابقه بیماری", "بیماری قبلی"
+        ],
+        "possible_trigger": [
+            "trigger", "missed", "insulin",
+            "علت شروع", "انسولین", "دوز دارو"
+        ]
+    }
+
+    for field, keywords in question_map.items():
+        if any(keyword in question for keyword in keywords):
+            if field in history:
+                answer = history[field]
+                if isinstance(answer, list):
+                    answer = ", ".join(str(item) for item in answer)
+
+                return {
+                    "case_id": case_id,
+                    "patient_response": answer,
+                    "matched_topic": field
+                }
+
+    return {
+        "case_id": case_id,
+        "patient_response": (
+            "I don't have a clear answer to that question. "
+            "Could you ask me in another way?"
+        ),
+        "matched_topic": None
+    }
